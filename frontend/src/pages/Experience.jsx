@@ -1,5 +1,6 @@
 import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { CalendarDays, MapPin } from "lucide-react";
 import PageTransition from "../components/PageTransition";
 import { data } from "../data/experience";
 
@@ -8,10 +9,15 @@ import { data } from "../data/experience";
 // Easily scale up your profile! Add company logos, full addresses, and tags.
 // =========================================================================
 const EXPERIENCE_DATA_MATRIX = data ;
+const SKILL_STYLES = [
+  "border-[#efd0dc] bg-[#fdf1f6] text-[#922554]",
+  "border-[#c9dfe9] bg-[#eef7fa] text-[#245f76]",
+  "border-[#e8d9b8] bg-[#fbf6e8] text-[#77571c]",
+];
 
 const Experience = () => {
   const [filter, setFilter] = useState("all");
-  const [hoveredCard, setHoveredCard] = useState(null);
+  const reducedMotion = useReducedMotion();
 
   const filteredExperiences = EXPERIENCE_DATA_MATRIX.filter((exp) => {
     if (filter === "all") return true;
@@ -21,14 +27,6 @@ const Experience = () => {
   return (
     <PageTransition>
       <section className="w-full max-w-5xl mx-auto px-4 py-6 relative">
-
-        {/* Dynamic Background Adaptive Spotlight (Changes glow based on hovered element) */}
-        <div
-          className="absolute top-1/4 right-10 w-[500px] h-[500px] blur-[160px] rounded-full pointer-events-none transition-all duration-700 ease-out -z-10"
-          style={{
-            backgroundColor: hoveredCard ? hoveredCard.glowColor : "rgba(99,102,241,0.03)"
-          }}
-        />
 
         {/* --- Top Header Deck --- */}
         <div className="mb-14">
@@ -60,13 +58,14 @@ const Experience = () => {
             <button
               key={tab.id}
               onClick={() => setFilter(tab.id)}
-              className={`px-4 py-2 rounded-xl text-xs font-medium font-mono border transition-all duration-200 flex items-center gap-2 focus:outline-none ${filter === tab.id
-                  ? "bg-white text-black border-white shadow-xl"
-                  : "bg-white/[0.01] border-white/[0.05] text-neutral-400 hover:text-white hover:border-white/10"
+              aria-pressed={filter === tab.id}
+              className={`flex items-center gap-2 rounded-lg border px-4 py-2 text-sm font-semibold transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b91d60] ${filter === tab.id
+                  ? "border-[#b91d60] bg-[#b91d60] text-[#ffffff]"
+                  : "border-[#e5dce0] bg-[#ffffff] text-neutral-300 hover:border-[#d58baa]"
                 }`}
             >
               {tab.label}
-              <span className={`text-[10px] px-1.5 py-0.5 rounded-md ${filter === tab.id ? "bg-neutral-200 text-black" : "bg-white/5 text-neutral-500"
+              <span className={`rounded px-1.5 py-0.5 text-xs ${filter === tab.id ? "bg-[#ffffff]/20 text-[#ffffff]" : "bg-[#f5eef1] text-[#8d254f]"
                 }`}>
                 {tab.count}
               </span>
@@ -80,39 +79,33 @@ const Experience = () => {
           {/* Timeline Line */}
           <div className="absolute left-6 top-0 h-full w-[1px] bg-gradient-to-b from-indigo-500/50 via-purple-500/30 to-transparent pointer-events-none" />
 
-          <AnimatePresence mode="popLayout">
-            <div className="space-y-12">
+          <div className="space-y-8">
+            <AnimatePresence mode="popLayout">
               {filteredExperiences.map((exp, index) => (
                 <motion.div
                   key={exp.id}
-                  layout
-                  initial={{ opacity: 0, y: 30 }}
+                  layout={!reducedMotion}
+                  initial={reducedMotion ? false : { opacity: 0, y: 24 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: 20 }}
-                  transition={{ duration: 0.2 }}
-                  onMouseEnter={() => setHoveredCard(exp)}
-                  onMouseLeave={() => setHoveredCard(null)}
+                  exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 20 }}
+                  transition={{ duration: reducedMotion ? 0 : 0.2 }}
                   className="relative pl-14 sm:pl-20"
                 >
                   {/* Step Number */}
                   <div
-                    className={`absolute left-0 top-6 flex h-12 w-12 items-center justify-center rounded-xl border backdrop-blur-md font-bold text-sm shadow-lg transition-all duration-300
-              ${hoveredCard?.id === exp.id
-                        ? `${exp.bgAccent} ${exp.borderAccent} ${exp.textAccent}`
-                        : "bg-neutral-900/80 border-white/10 text-indigo-400"
-                      }`}
+                    className="absolute left-0 top-6 flex h-12 w-12 items-center justify-center rounded-lg border border-[#e7d2dc] bg-[#ffffff] text-sm font-bold text-[#a32158] shadow-sm"
                   >
                     {String(index + 1).padStart(2, "0")}
                   </div>
 
                   {/* Card */}
-                  <div className="group overflow-hidden rounded-2xl border border-white/[0.06] bg-white/[0.02] backdrop-blur-xl transition-all duration-500 hover:-translate-y-1 hover:border-white/10 hover:bg-white/[0.04] shadow-2xl shadow-black/20">
+                  <div className="group overflow-hidden rounded-lg border border-[#e5dce0] bg-[#ffffff] shadow-[0_8px_24px_rgba(54,34,43,0.06)] transition-[border-color,box-shadow,transform] duration-300 motion-safe:hover:-translate-y-1 hover:border-[#d58baa] hover:shadow-[0_14px_32px_rgba(128,36,76,0.12)]">
                     <div>
                       {/* Company Logo / Image */}
                       {/* Company Logo (Only for Full-Time Role) */}
                       {exp.type === "job" && (
                         <div className="px-6 pt-6 sm:px-8 sm:pt-8">
-                          <div className="flex h-14 w-36 items-center justify-center rounded-lg border border-white/10 bg-[#ffffff] px-4 py-2">
+                          <div className="flex h-14 w-36 items-center justify-center rounded-lg border border-[#e5dce0] bg-[#ffffff] px-4 py-2 transition-colors group-hover:border-[#d58baa]">
                             <img
                               src={exp.companyLogo}
                               alt={exp.company}
@@ -128,40 +121,41 @@ const Experience = () => {
                           {/* Duration + Type */}
                           <div className="flex flex-wrap items-center gap-2 mb-4">
                             <span
-                              className={`rounded-lg px-2.5 py-1 text-xs font-semibold tracking-wide border ${exp.bgAccent} ${exp.borderAccent} ${exp.textAccent}`}
+                              className="inline-flex items-center gap-1.5 rounded-md border border-[#efd0dc] bg-[#fdf1f6] px-2.5 py-1 text-xs font-semibold text-[#922554]"
                             >
+                              <CalendarDays className="h-3.5 w-3.5" />
                               {exp.duration}
                             </span>
 
-                            <span className="rounded-lg bg-white/5 border border-white/10 px-2.5 py-1 text-xs font-semibold tracking-wide text-neutral-300 uppercase">
-                              {exp.type}
+                            <span className="rounded-md border border-[#d4e4eb] bg-[#eef7fa] px-2.5 py-1 text-xs font-semibold text-[#245f76]">
+                              {exp.type === "job" ? "Full-time" : "Internship"}
                             </span>
                           </div>
 
                           {/* Role */}
-                          <h3 className="text-xl sm:text-2xl font-bold text-white group-hover:text-indigo-300 transition-colors">
+                          <h3 className="break-words text-xl font-bold leading-snug text-white transition-colors group-hover:text-indigo-300 sm:text-2xl">
                             {exp.role}
                           </h3>
 
                           {/* Company */}
-                          <p className="mt-1 text-sm font-medium text-purple-400 uppercase tracking-wider">
+                          <p className="mt-1 text-sm font-semibold text-purple-400">
                             {exp.company}
                           </p>
 
                           {/* Location */}
-                          <div className="flex items-center gap-2 mt-3 text-xs text-neutral-500">
-                            <i className="fas fa-location-dot" />
+                          <div className="mt-3 flex items-start gap-2 text-xs text-neutral-500">
+                            <MapPin className="h-4 w-4 shrink-0" />
                             <span>{exp.address}</span>
                           </div>
 
                           {/* Description */}
-                          <p className="mt-5 text-sm sm:text-base leading-relaxed text-neutral-400">
+                          <p className="mt-5 text-sm font-medium leading-relaxed text-neutral-300 sm:text-base">
                             {exp.description}
                           </p>
 
                           {/* Contributions */}
                           <div className="mt-6">
-                            <h4 className="text-xs uppercase tracking-[0.2em] text-neutral-500 mb-3 font-semibold">
+                            <h4 className="mb-3 text-xs font-bold uppercase text-neutral-500">
                               Key Contributions
                             </h4>
 
@@ -169,7 +163,7 @@ const Experience = () => {
                               {exp.bullets.map((bullet, i) => (
                                 <li
                                   key={i}
-                                  className="flex items-start gap-3 text-sm text-neutral-300"
+                                  className="flex items-start gap-3 text-sm leading-relaxed text-neutral-400"
                                 >
                                   <div
                                     className="mt-2 h-2 w-2 shrink-0 rounded-full bg-indigo-400"
@@ -182,16 +176,16 @@ const Experience = () => {
                         </div>
 
                         {/* Tech Stack */}
-                        <div className="mt-8 pt-6 border-t border-white/[0.06]">
-                          <h4 className="text-xs uppercase tracking-[0.2em] text-neutral-500 mb-3 font-semibold">
+                        <div className="mt-8 border-t border-[#eee4e8] pt-6">
+                          <h4 className="mb-3 text-xs font-bold uppercase text-neutral-500">
                             Technologies Used
                           </h4>
 
                           <div className="flex flex-wrap gap-2">
                             {exp.skillsLearned.map((skill, i) => (
                               <span
-                                key={i}
-                                className="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-neutral-300 hover:border-indigo-400/40 hover:text-white transition-all"
+                                key={skill}
+                                className={`rounded-md border px-2.5 py-1 text-xs font-semibold transition-transform duration-200 motion-safe:group-hover:-translate-y-0.5 ${SKILL_STYLES[i % SKILL_STYLES.length]}`}
                               >
                                 {skill}
                               </span>
@@ -216,8 +210,8 @@ const Experience = () => {
                   </p>
                 </motion.div>
               )}
-            </div>
-          </AnimatePresence>
+            </AnimatePresence>
+          </div>
         </div>
 
       </section>
