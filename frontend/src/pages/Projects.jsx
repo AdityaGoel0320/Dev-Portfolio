@@ -125,13 +125,13 @@ const Projects = () => {
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.96 }}
                   transition={{ duration: 0.2, ease: "easeOut" }}
-                  className="group flex flex-col justify-between overflow-hidden rounded-lg border border-[#e5dce0] bg-[#ffffff] p-5 shadow-[0_8px_24px_rgba(54,34,43,0.06)] transition-[border-color,box-shadow] duration-300 hover:border-[#d58baa] hover:shadow-[0_14px_32px_rgba(128,36,76,0.12)]"
+                  className="group flex flex-col justify-between overflow-hidden rounded-lg border border-[#e0e7ff] bg-[#ffffff] p-5 shadow-[0_8px_24px_rgba(49,46,129,0.06)] transition-[border-color,box-shadow] duration-300 hover:border-[#a5b4fc] hover:shadow-[0_14px_32px_rgba(67,56,202,0.12)]"
                 >
                   <div>
                     {/* Viewport Screen Chassis with full reference bindings */}
                     <div 
                       ref={(el) => (containerRefs.current[project.id] = el)}
-                      className="relative mb-5 flex aspect-video w-full flex-col overflow-hidden rounded-lg border border-[#dfcbd4] bg-[#f7f3f5] transition-colors duration-300 group-hover:border-[#b91d60]"
+                      className="relative mb-5 flex aspect-video w-full flex-col overflow-hidden rounded-lg border border-[#c7d2fe] bg-[#f5f3ff] transition-colors duration-300 group-hover:border-[#4f46e5]"
                     >
                       <AnimatePresence mode="wait">
                         {!isPlayingThisVideo ? (
@@ -215,7 +215,7 @@ const Projects = () => {
                         {project.summary}
                       </p>
 
-                      <ul className="space-y-2 border-l-2 border-[#ead5de] pl-3">
+                      <ul className="space-y-2 border-l-2 border-[#c7d2fe] pl-3">
                         {project.bullets.map((bullet, bIdx) => (
                           <li key={bIdx} className="text-xs text-neutral-500">
                             <span className="leading-relaxed">{bullet}</span>
@@ -226,19 +226,19 @@ const Projects = () => {
                   </div>
 
                   {/* Operational Footer Assembly */}
-                  <div className="mt-6 space-y-4 border-t border-[#eee4e8] pt-5">
+                  <div className="mt-6 space-y-4 border-t border-[#e0e7ff] pt-5">
                     <div className="flex flex-wrap gap-2">
                       {project.techStack.map((tech, tIdx) => (
                         <span 
                           key={tIdx} 
-                          className="rounded-md border border-[#e7d2dc] bg-[#fcf4f7] px-2.5 py-1 text-xs font-medium text-[#81264f]"
+                          className="rounded-md border border-[#c7d2fe] bg-[#f5f3ff] px-2.5 py-1 text-xs font-medium text-[#4338ca]"
                         >
                           {tech}
                         </span>
                       ))}
                     </div>
 
-                    <div className="flex items-start gap-2 text-xs font-semibold text-[#9c2358]">
+                    <div className="flex items-start gap-2 text-xs font-semibold text-[#4f46e5]">
                       <Sparkles className="mt-0.5 h-4 w-4 shrink-0" />
                       <span className="leading-relaxed">{project.metric}</span>
                     </div>
@@ -249,7 +249,7 @@ const Projects = () => {
                           href={project.liveUrl} 
                           target="_blank" 
                           rel="noopener noreferrer"
-                          className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#b91d60] py-2 text-xs font-semibold text-[#ffffff] transition-colors hover:bg-[#96164d]"
+                          className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#4f46e5] py-2 text-xs font-semibold text-[#ffffff] transition-colors hover:bg-[#4338ca]"
                         >
                           Live <ArrowUpRight className="h-3.5 w-3.5" />
                         </a>
@@ -258,7 +258,7 @@ const Projects = () => {
                         href={project.githubUrl} 
                         target="_blank" 
                         rel="noopener noreferrer"
-                        className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-lg border border-[#e5dce0] py-2 text-xs font-semibold text-white transition-colors hover:bg-[#faf2f5]"
+                        className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-lg border border-[#e0e7ff] py-2 text-xs font-semibold text-white transition-colors hover:bg-[#f5f3ff]"
                       >
                         <FaGithub className="h-3.5 w-3.5" /> Codebase
                       </a>

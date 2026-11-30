@@ -10,7 +10,7 @@ const Navbar = () => {
       
       {/* Brand Logo / Identity */}
       <NavLink to="/" className="group flex items-center gap-2 font-bold tracking-tight text-white">
-        <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#b91d60] text-[#ffffff] font-mono text-sm shadow-md">
+        <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#4f46e5] text-[#ffffff] font-mono text-sm shadow-md">
           A
         </div>
         <span className="hidden sm:inline-block hover:text-neutral-300 transition-colors">
@@ -51,7 +51,7 @@ const Navbar = () => {
         {/* Action Button CTA */}
         <NavLink
           to="/contact"
-          className="inline-flex items-center justify-center rounded-lg bg-[#b91d60] px-4 py-2 text-xs font-semibold text-[#ffffff] transition-colors hover:bg-[#96164d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b91d60]"
+          className="inline-flex items-center justify-center rounded-lg bg-[#4f46e5] px-4 py-2 text-xs font-semibold text-[#ffffff] transition-colors hover:bg-[#4338ca] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4f46e5]"
         >
           Hire Me
         </NavLink>

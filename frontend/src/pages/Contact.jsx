@@ -90,7 +90,7 @@ const ContactForm = ({
       <button
         type="submit"
         disabled={submitting}
-        className={`w-full rounded-xl bg-[#b91d60] font-semibold text-[#ffffff] transition-all duration-300 hover:bg-[#96164d] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50 flex items-center justify-center gap-2 ${
+        className={`w-full rounded-xl bg-[#4f46e5] font-semibold text-[#ffffff] transition-all duration-300 hover:bg-[#4338ca] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50 flex items-center justify-center gap-2 ${
           compact ? "h-11 text-sm" : "h-14"
         }`}
       >

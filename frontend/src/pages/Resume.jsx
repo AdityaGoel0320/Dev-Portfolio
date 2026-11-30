@@ -41,7 +41,7 @@ const Resume = () => {
               href={RESUME_VIEW_LINK}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-[#b91d60] hover:bg-[#96164d] px-5 py-3 text-xs font-semibold text-[#ffffff] tracking-wide transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b91d60]"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-[#4f46e5] hover:bg-[#4338ca] px-5 py-3 text-xs font-semibold text-[#ffffff] tracking-wide transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4f46e5]"
             >
               <i className="fas fa-external-link-alt text-[10px]" />
               Open in Drive

@@ -44,7 +44,7 @@ const FloatingRadialMenu = () => {
       <AnimatePresence>
         {open && (
           <motion.div
-            className="fixed inset-0 z-[998] bg-[#432431]/20 backdrop-blur-sm"
+            className="fixed inset-0 z-[998] bg-[#312e81]/20 backdrop-blur-sm"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -109,18 +109,18 @@ const FloatingRadialMenu = () => {
                 delay: index * 0.015,
               }}
               whileHover={{ scale: 1.1 }}
-              className="absolute left-1/2 top-1/2 -ml-10 -mt-7 flex h-14 w-20 flex-col items-center justify-center gap-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b91d60]"
+              className="absolute left-1/2 top-1/2 -ml-10 -mt-7 flex h-14 w-20 flex-col items-center justify-center gap-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4f46e5]"
             >
               <div
                 className={`flex h-9 w-9 items-center justify-center rounded-full border shadow-md transition-colors ${
                   active
-                    ? "bg-[#b91d60] text-[#ffffff] border-[#b91d60]"
-                    : "bg-[#ffffff] text-[#542a3c] border-[#e8d5dd]"
+                    ? "bg-[#4f46e5] text-[#ffffff] border-[#4f46e5]"
+                    : "bg-[#ffffff] text-[#312e81] border-[#c7d2fe]"
                 }`}
               >
                 <Icon className="h-4 w-4" />
               </div>
-              <span className="rounded bg-[#ffffff] px-1.5 py-0.5 text-xs font-semibold leading-none text-[#542a3c] shadow-sm">
+              <span className="rounded bg-[#ffffff] px-1.5 py-0.5 text-xs font-semibold leading-none text-[#312e81] shadow-sm">
                 {item.title}
               </span>
             </motion.button>
@@ -147,7 +147,7 @@ const FloatingRadialMenu = () => {
           transition={{ type: "spring", stiffness: 600, damping: 25 }}
           aria-label={open ? "Close navigation menu" : "Open navigation menu"}
           aria-expanded={open}
-          className="relative w-10 h-10 rounded-full bg-[#b91d60] text-[#ffffff] flex items-center justify-center shadow-[0_8px_24px_rgba(185,29,96,0.25)] border border-white/20 focus:outline-none z-500"
+          className="relative w-10 h-10 rounded-full bg-[#4f46e5] text-[#ffffff] flex items-center justify-center shadow-[0_8px_24px_rgba(79,70,229,0.25)] border border-white/20 focus:outline-none z-500"
         >
           <Plus className="w-5 h-5" />
         </motion.button>

@@ -74,9 +74,9 @@ const CustomCursor = () => {
             width: isClicked ? 4 : isHovered ? 40 : 20,
             height: isHovered ? 2 : 1.5,
             boxShadow: isHovered 
-              ? "0 0 12px #a32158, 0 0 4px #a32158" 
-              : "0 0 6px #a32158",
-            backgroundColor: isClicked ? "#bc3d29" : isHovered ? "#b91d60" : "#a32158"
+              ? "0 0 12px #4f46e5, 0 0 4px #4f46e5" 
+              : "0 0 6px #4f46e5",
+            backgroundColor: isClicked ? "#312e81" : isHovered ? "#6366f1" : "#4f46e5"
           }}
           transition={{ type: "spring", stiffness: 500, damping: 30 }}
         />
@@ -88,9 +88,9 @@ const CustomCursor = () => {
             height: isClicked ? 4 : isHovered ? 40 : 20,
             width: isHovered ? 2 : 1.5,
             boxShadow: isHovered 
-              ? "0 0 12px #a32158, 0 0 4px #a32158" 
-              : "0 0 6px #a32158",
-            backgroundColor: isClicked ? "#bc3d29" : isHovered ? "#b91d60" : "#a32158"
+              ? "0 0 12px #4f46e5, 0 0 4px #4f46e5" 
+              : "0 0 6px #4f46e5",
+            backgroundColor: isClicked ? "#312e81" : isHovered ? "#6366f1" : "#4f46e5"
           }}
           transition={{ type: "spring", stiffness: 500, damping: 30 }}
         />
@@ -104,12 +104,12 @@ const CustomCursor = () => {
         style={{ x: trailingX, y: trailingY, translateX: "-50%", translateY: "-50%" }}
         animate={{
           scale: isClicked ? 6 : isHovered ? 3.5 : 1.5,
-          backgroundColor: isClicked ? "#bc3d29" : isHovered ? "#b91d60" : "#a32158",
+          backgroundColor: isClicked ? "#312e81" : isHovered ? "#6366f1" : "#4f46e5",
           boxShadow: isClicked
-            ? "0 0 25px #bc3d29, 0 0 10px #bc3d29"
+            ? "0 0 25px #312e81, 0 0 10px #312e81"
             : isHovered
-            ? "0 0 20px #b91d60, 0 0 8px #b91d60"
-            : "0 0 10px #a32158, 0 0 4px #a32158"
+            ? "0 0 20px #6366f1, 0 0 8px #6366f1"
+            : "0 0 10px #4f46e5, 0 0 4px #4f46e5"
         }}
         transition={{ type: "tween", duration: 0.05 }}
       />

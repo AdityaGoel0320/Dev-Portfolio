@@ -35,7 +35,7 @@ const Home = () => {
           <NavLink
           
             to="projects"
-            className="group flex items-center gap-2 px-6 py-3 text-sm font-medium text-[#ffffff] bg-[#b91d60] rounded-xl hover:bg-[#96164d] transition-all duration-200 shadow-lg shadow-purple-500/20 w-full sm:w-auto justify-center"
+            className="group flex items-center gap-2 px-6 py-3 text-sm font-medium text-[#ffffff] bg-[#4f46e5] rounded-xl hover:bg-[#4338ca] transition-all duration-200 shadow-lg shadow-indigo-500/20 w-full sm:w-auto justify-center"
           >
             View My Work
             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />

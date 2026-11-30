@@ -59,13 +59,13 @@ const Experience = () => {
               key={tab.id}
               onClick={() => setFilter(tab.id)}
               aria-pressed={filter === tab.id}
-              className={`flex items-center gap-2 rounded-lg border px-4 py-2 text-sm font-semibold transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b91d60] ${filter === tab.id
-                  ? "border-[#b91d60] bg-[#b91d60] text-[#ffffff]"
-                  : "border-[#e5dce0] bg-[#ffffff] text-neutral-300 hover:border-[#d58baa]"
+              className={`flex items-center gap-2 rounded-lg border px-4 py-2 text-sm font-semibold transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4f46e5] ${filter === tab.id
+                  ? "border-[#4f46e5] bg-[#4f46e5] text-[#ffffff]"
+                  : "border-[#e0e7ff] bg-[#ffffff] text-neutral-300 hover:border-[#a5b4fc]"
                 }`}
             >
               {tab.label}
-              <span className={`rounded px-1.5 py-0.5 text-xs ${filter === tab.id ? "bg-[#ffffff]/20 text-[#ffffff]" : "bg-[#f5eef1] text-[#8d254f]"
+              <span className={`rounded px-1.5 py-0.5 text-xs ${filter === tab.id ? "bg-[#ffffff]/20 text-[#ffffff]" : "bg-[#eef2ff] text-[#4338ca]"
                 }`}>
                 {tab.count}
               </span>
@@ -93,19 +93,19 @@ const Experience = () => {
                 >
                   {/* Step Number */}
                   <div
-                    className="absolute left-0 top-6 flex h-12 w-12 items-center justify-center rounded-lg border border-[#e7d2dc] bg-[#ffffff] text-sm font-bold text-[#a32158] shadow-sm"
+                    className="absolute left-0 top-6 flex h-12 w-12 items-center justify-center rounded-lg border border-[#c7d2fe] bg-[#ffffff] text-sm font-bold text-[#4f46e5] shadow-sm"
                   >
                     {String(index + 1).padStart(2, "0")}
                   </div>
 
                   {/* Card */}
-                  <div className="group overflow-hidden rounded-lg border border-[#e5dce0] bg-[#ffffff] shadow-[0_8px_24px_rgba(54,34,43,0.06)] transition-[border-color,box-shadow,transform] duration-300 motion-safe:hover:-translate-y-1 hover:border-[#d58baa] hover:shadow-[0_14px_32px_rgba(128,36,76,0.12)]">
+                  <div className="group overflow-hidden rounded-lg border border-[#e0e7ff] bg-[#ffffff] shadow-[0_8px_24px_rgba(49,46,129,0.06)] transition-[border-color,box-shadow,transform] duration-300 motion-safe:hover:-translate-y-1 hover:border-[#a5b4fc] hover:shadow-[0_14px_32px_rgba(67,56,202,0.12)]">
                     <div>
                       {/* Company Logo / Image */}
                       {/* Company Logo (Only for Full-Time Role) */}
                       {exp.type === "job" && (
                         <div className="px-6 pt-6 sm:px-8 sm:pt-8">
-                          <div className="flex h-14 w-36 items-center justify-center rounded-lg border border-[#e5dce0] bg-[#ffffff] px-4 py-2 transition-colors group-hover:border-[#d58baa]">
+                          <div className="flex h-14 w-36 items-center justify-center rounded-lg border border-[#e0e7ff] bg-[#ffffff] px-4 py-2 transition-colors group-hover:border-[#a5b4fc]">
                             <img
                               src={exp.companyLogo}
                               alt={exp.company}
@@ -176,7 +176,7 @@ const Experience = () => {
                         </div>
 
                         {/* Tech Stack */}
-                        <div className="mt-8 border-t border-[#eee4e8] pt-6">
+                        <div className="mt-8 border-t border-[#e0e7ff] pt-6">
                           <h4 className="mb-3 text-xs font-bold uppercase text-neutral-500">
                             Technologies Used
                           </h4>

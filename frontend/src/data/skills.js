@@ -55,15 +55,15 @@ const data = [
     title: "AI Synthesis & Media Generation",
     badge: "Generative Models & Automation",
     icon: "fas fa-brain-circuit",
-    accent: "from-pink-500/20 to-rose-500/20",
-    glowColor: "rgba(236,72,153,0.15)",
+    accent: "from-purple-500/20 to-cyan-400/20",
+    glowColor: "rgba(124,58,237,0.15)",
     textAccent: "text-pink-400",
     summary: "Orchestrating advanced neural architectures, diffusion-based video generation workflows, predictive ML models, and automated AI pipelines.",
     deepDive: "Specializing in prompt engineering, predictive analytics, and automated AI workflows. Experienced in deploying Scikit-learn machine learning pipelines (K-Means, Linear Regression) over large datasets alongside directing neural vision parameters, ControlNet structures, and multi-modal generation passes.",
     logos: [
       { class: "fas fa-robot text-purple-400", label: "Prompt Engineering" },
       { class: "fas fa-brain text-pink-400", label: "Scikit-Learn" },
-      { class: "fas fa-microchip text-rose-400", label: "Diffusion Engines" },
+      { class: "fas fa-microchip text-cyan-400", label: "Diffusion Engines" },
       { class: "fas fa-chart-line text-cyan-400", label: "Predictive Models" }
     ],
     projects: [
