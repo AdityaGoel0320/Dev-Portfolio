@@ -105,8 +105,8 @@ const Skills = () => {
                 initial={{ opacity: 0, x: 15 }}
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -15 }}
-                transition={{ duration: 0.25, ease: "easeOut" }}
-                className="rounded-xl border border-white/10 bg-gradient-to-b from-neutral-900/90 to-[#050811]/95 backdrop-blur-xl p-6 sm:p-8 shadow-2xl flex flex-col justify-between"
+                transition={{ duration: 0.2, ease: "easeOut" }}
+                className="rounded-xl border border-white/10 bg-gradient-to-b from-neutral-900/90 to-[#fafbfa]/95 backdrop-blur-xl p-6 sm:p-8 shadow-2xl flex flex-col justify-between"
               >
                 <div>
                   {/* Code System Frame Header */}

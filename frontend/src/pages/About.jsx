@@ -98,7 +98,7 @@ const About = () => {
                           alt={edu.institution}
                           className="h-full w-full object-cover opacity-100 filter contrast-125 transition-all duration-700 group-hover:scale-105 group-hover:grayscale-0"
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-transparent to-[#030712]/40" />
+                        <div className="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-transparent to-[#f1f3f2]/40" />
                       </div>
 
                       {/* Content Block */}

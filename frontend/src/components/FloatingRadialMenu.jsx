@@ -1,14 +1,15 @@
 import React, { useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useNavigate, useLocation } from "react-router-dom";
+import { BriefcaseBusiness, FileText, FolderOpen, House, Mail, Plus, UserRound } from "lucide-react";
 
 const menuItems = [
-  { title: "Contact", icon: "fas fa-envelope", route: "/contact" },
-  { title: "Resume", icon: "fas fa-file-alt", route: "/resume" },
-  { title: "Projects", icon: "fas fa-folder-open", route: "/projects" },
-  { title: "Experience", icon: "fas fa-briefcase", route: "/experience" },
-  { title: "About me", icon: "fas fa-user", route: "/about" },
-  { title: "Home", icon: "fas fa-home", route: "/" },
+  { title: "Contact", icon: Mail, route: "/contact" },
+  { title: "Resume", icon: FileText, route: "/resume" },
+  { title: "Projects", icon: FolderOpen, route: "/projects" },
+  { title: "Experience", icon: BriefcaseBusiness, route: "/experience" },
+  { title: "About me", icon: UserRound, route: "/about" },
+  { title: "Home", icon: House, route: "/" },
 ];
 
 const FloatingRadialMenu = () => {
@@ -43,7 +44,7 @@ const FloatingRadialMenu = () => {
       <AnimatePresence>
         {open && (
           <motion.div
-            className="fixed inset-0 z-[998] bg-[#030712]/40 backdrop-blur-md"
+            className="fixed inset-0 z-[998] bg-[#183d30]/20 backdrop-blur-sm"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -56,10 +57,10 @@ const FloatingRadialMenu = () => {
       </AnimatePresence>
 
       {/* Main Trigger Anchor Control */}
-      <div className="fixed right-4 bottom-[50vh] translate-y-1/2 z-[9999]">
+      <div className="fixed right-6 bottom-[50vh] translate-y-1/2 z-[9999]">
         
         {/* Radial Generated Cluster Elements */}
-        {open && filteredItems.map((item, index) => {
+        <AnimatePresence>{open && filteredItems.map((item, index) => {
           const total = filteredItems.length;
 
           // =========================================================================
@@ -81,11 +82,13 @@ const FloatingRadialMenu = () => {
           const y = Math.sin(rad) * radius;
 
           const active = location.pathname === item.route;
+          const Icon = item.icon;
 
           return (
             <motion.button
               key={item.route}
               onClick={() => handleNavigate(item.route)}
+              aria-current={active ? "page" : undefined}
               initial={{ x: 0, y: 0, opacity: 0, scale: 0.3 }}
               animate={{
                 x: x,
@@ -106,29 +109,23 @@ const FloatingRadialMenu = () => {
                 delay: index * 0.015,
               }}
               whileHover={{ scale: 1.1 }}
-              className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 focus:outline-none flex flex-col items-center gap-1 w-20"
+              className="absolute left-1/2 top-1/2 -ml-10 -mt-7 flex h-14 w-20 flex-col items-center justify-center gap-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#176c55]"
             >
-              {/* Permanent Contextual Label */}
-             
-
-              {/* Icon Container Node */}
               <div
-                className={`h-fit w-fit p-2  rounded-xl flex items-center justify-center transition-all duration-300 border backdrop-blur-xl ${
+                className={`flex h-9 w-9 items-center justify-center rounded-full border shadow-md transition-colors ${
                   active
-                    ? "bg-gradient-to-br from-indigo-500 to-purple-600 text-white border-indigo-400 shadow-[0_0_20px_rgba(99,102,241,0.4)]"
-                    : "bg-neutral-900/90 text-neutral-400 border-white hover:text-white hover:border-white/20"
+                    ? "bg-[#176c55] text-[#ffffff] border-[#176c55]"
+                    : "bg-[#ffffff] text-[#23473c] border-[#d6e5dc]"
                 }`}
               >
-                <i className={`${item.icon} text-xs`} />
-                 <span className={`text-[10px] py-2font-mono font-medium tracking-wider uppercase transition-colors duration-300 text-center select-none ${
-                active ? "text-white font-bold" : "text-white"
-              }`}>
+                <Icon className="h-4 w-4" />
+              </div>
+              <span className="rounded bg-[#ffffff] px-1.5 py-0.5 text-xs font-semibold leading-none text-[#253e34] shadow-sm">
                 {item.title}
               </span>
-              </div>
             </motion.button>
           );
-        })}
+        })}</AnimatePresence>
 
         {/* Ambient Under-Glow Halo */}
         <AnimatePresence>
@@ -148,9 +145,11 @@ const FloatingRadialMenu = () => {
           whileTap={{ scale: 0.92 }}
           animate={{ rotate: open ? 135 : 0 }}
           transition={{ type: "spring", stiffness: 600, damping: 25 }}
-          className="relative w-10 h-10 rounded-full bg-gradient-to-tr from-indigo-500 via-purple-500 to-pink-500 text-white flex items-center justify-center shadow-[0_8px_32px_rgba(99,102,241,0.3)] border border-white/20 focus:outline-none z-500"
+          aria-label={open ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={open}
+          className="relative w-10 h-10 rounded-full bg-[#b91d60] text-[#ffffff] flex items-center justify-center shadow-[0_8px_24px_rgba(185,29,96,0.25)] border border-white/20 focus:outline-none z-500"
         >
-          <i className="fas fa-plus text-base" />
+          <Plus className="w-5 h-5" />
         </motion.button>
         
       </div>

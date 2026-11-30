@@ -28,7 +28,7 @@ const Resume = () => {
         </div>
 
         {/* Main Document Container */}
-        <div className="w-full max-w-2xl group relative rounded-2xl border border-white/[0.06] bg-gradient-to-b from-neutral-900/60 to-[#050811]/80 backdrop-blur-xl p-6 sm:p-8 shadow-2xl overflow-hidden">
+        <div className="w-full max-w-2xl group relative rounded-2xl border border-white/[0.06] bg-gradient-to-b from-neutral-900/60 to-[#fafbfa]/80 backdrop-blur-xl p-6 sm:p-8 shadow-2xl overflow-hidden">
 
           <div className="absolute -inset-px bg-gradient-to-r from-indigo-500/5 via-purple-500/5 to-pink-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-700 blur-md pointer-events-none" />
 
@@ -41,7 +41,7 @@ const Resume = () => {
               href={RESUME_VIEW_LINK}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 hover:from-indigo-600 hover:via-purple-600 hover:to-pink-600 px-5 py-3 text-xs font-semibold text-white tracking-wide transition-all duration-300 shadow-[0_4px_20px_rgba(99,102,241,0.2)] focus:outline-none"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-[#176c55] hover:bg-[#10503f] px-5 py-3 text-xs font-semibold text-[#ffffff] tracking-wide transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#176c55]"
             >
               <i className="fas fa-external-link-alt text-[10px]" />
               Open in Drive

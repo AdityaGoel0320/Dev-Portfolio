@@ -1,5 +1,4 @@
-import { Routes, Route, useLocation } from "react-router-dom";
-import { AnimatePresence } from "framer-motion"; // If using Framer Motion
+import { Routes, Route } from "react-router-dom";
 
 import Layout from "./layout/Layout";
 import Home from "./pages/Home";
@@ -13,16 +12,10 @@ import Admin from "./pages/Admin";
 import CustomCursor from "./components/CustomCursor";
 
 function App() {
-  // 1. Grab the current location object
-  const location = useLocation();
-
   return (
-    /* 2. Wrap Routes in AnimatePresence to handle exit animations */
-    <AnimatePresence mode="wait">
-      {/* 3. Pass location and set the key to the current pathname */}
-      <div className="min-h-screen bg-[#030712] text-white selection:bg-indigo-500/30 cursor-none select-none">
+      <div className="min-h-screen bg-[#f1f3f2] text-white selection:bg-indigo-500/30 cursor-none select-none">
       <CustomCursor />
-      <Routes location={location} key={location.pathname}>
+      <Routes>
         
         {/* Parent Layout */}
         <Route element={<Layout />}>
@@ -38,7 +31,6 @@ function App() {
 
       </Routes>
       </div>
-    </AnimatePresence>
   );
 }
 

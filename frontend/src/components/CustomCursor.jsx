@@ -32,34 +32,27 @@ const CustomCursor = () => {
     const handleMouseDown = () => setIsClicked(true);
     const handleMouseUp = () => setIsClicked(false);
 
-    // Scan layout for focus elements and apply listeners
-    const addHoverListeners = () => {
-      const clickables = document.querySelectorAll(
-        'a, button, [role="button"], input, select, textarea, .group, iframe, video'
+    const handleMouseOver = (event) => {
+      setIsHovered(
+        event.target instanceof Element &&
+          Boolean(event.target.closest('a, button, [role="button"], input, select, textarea, .group, iframe, video'))
       );
-      clickables.forEach((el) => {
-        el.addEventListener("mouseenter", () => setIsHovered(true));
-        el.addEventListener("mouseleave", () => setIsHovered(false));
-      });
     };
 
     window.addEventListener("mousemove", moveCursor);
     document.addEventListener("mouseleave", handleMouseLeave);
     document.addEventListener("mouseenter", handleMouseEnter);
+    document.addEventListener("mouseover", handleMouseOver);
     window.addEventListener("mousedown", handleMouseDown);
     window.addEventListener("mouseup", handleMouseUp);
-
-    addHoverListeners();
-    const domObserver = new MutationObserver(addHoverListeners);
-    domObserver.observe(document.body, { childList: true, subtree: true });
 
     return () => {
       window.removeEventListener("mousemove", moveCursor);
       document.removeEventListener("mouseleave", handleMouseLeave);
       document.removeEventListener("mouseenter", handleMouseEnter);
+      document.removeEventListener("mouseover", handleMouseOver);
       window.removeEventListener("mousedown", handleMouseDown);
       window.removeEventListener("mouseup", handleMouseUp);
-      domObserver.disconnect();
     };
   }, [cursorX, cursorY]);
 
@@ -81,9 +74,9 @@ const CustomCursor = () => {
             width: isClicked ? 4 : isHovered ? 40 : 20,
             height: isHovered ? 2 : 1.5,
             boxShadow: isHovered 
-              ? "0 0 12px #22d3ee, 0 0 4px #22d3ee" 
-              : "0 0 6px #22d3ee",
-            backgroundColor: isClicked ? "#f43f5e" : isHovered ? "#ec4899" : "#22d3ee"
+              ? "0 0 12px #147a62, 0 0 4px #147a62" 
+              : "0 0 6px #147a62",
+            backgroundColor: isClicked ? "#bc3d29" : isHovered ? "#b91d60" : "#147a62"
           }}
           transition={{ type: "spring", stiffness: 500, damping: 30 }}
         />
@@ -95,9 +88,9 @@ const CustomCursor = () => {
             height: isClicked ? 4 : isHovered ? 40 : 20,
             width: isHovered ? 2 : 1.5,
             boxShadow: isHovered 
-              ? "0 0 12px #22d3ee, 0 0 4px #22d3ee" 
-              : "0 0 6px #22d3ee",
-            backgroundColor: isClicked ? "#f43f5e" : isHovered ? "#ec4899" : "#22d3ee"
+              ? "0 0 12px #147a62, 0 0 4px #147a62" 
+              : "0 0 6px #147a62",
+            backgroundColor: isClicked ? "#bc3d29" : isHovered ? "#b91d60" : "#147a62"
           }}
           transition={{ type: "spring", stiffness: 500, damping: 30 }}
         />
@@ -107,16 +100,16 @@ const CustomCursor = () => {
           2. THE ANIMATED HIGH-SPRING NEON SPARK (FLUIDLY TRAILING THE CROSSHAIR)
           ========================================================================= */}
       <motion.div
-        className="fixed top-0 left-0 w-1.5 h-1.5 rounded-full pointer-events-none z-[999998] mix-blend-screen"
+        className="fixed top-0 left-0 w-1.5 h-1.5 rounded-full pointer-events-none z-[999998]"
         style={{ x: trailingX, y: trailingY, translateX: "-50%", translateY: "-50%" }}
         animate={{
           scale: isClicked ? 6 : isHovered ? 3.5 : 1.5,
-          backgroundColor: isClicked ? "#f43f5e" : isHovered ? "#d946ef" : "#a855f7",
+          backgroundColor: isClicked ? "#bc3d29" : isHovered ? "#b91d60" : "#147a62",
           boxShadow: isClicked
-            ? "0 0 25px #f43f5e, 0 0 10px #f43f5e"
+            ? "0 0 25px #bc3d29, 0 0 10px #bc3d29"
             : isHovered
-            ? "0 0 20px #d946ef, 0 0 8px #d946ef"
-            : "0 0 10px #a855f7, 0 0 4px #a855f7"
+            ? "0 0 20px #b91d60, 0 0 8px #b91d60"
+            : "0 0 10px #147a62, 0 0 4px #147a62"
         }}
         transition={{ type: "tween", duration: 0.05 }}
       />

@@ -9,14 +9,14 @@ const Navbar = () => {
     <div className="w-full h-16 flex justify-between items-center bg-transparent">
       
       {/* Brand Logo / Identity */}
-      <a href="/" className="group flex items-center gap-2 font-bold tracking-tight text-white">
-        <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-indigo-500 to-purple-600 font-mono text-sm shadow-md shadow-indigo-500/20">
+      <NavLink to="/" className="group flex items-center gap-2 font-bold tracking-tight text-white">
+        <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#176c55] text-[#ffffff] font-mono text-sm shadow-md">
           A
         </div>
         <span className="hidden sm:inline-block hover:text-neutral-300 transition-colors">
           aditya.dev
         </span>
-      </a>
+      </NavLink>
 
       {/* Modern SaaS Navigation Links */}
       <nav className="flex items-center gap-1 sm:gap-4">
@@ -51,11 +51,9 @@ const Navbar = () => {
         {/* Action Button CTA */}
         <NavLink
           to="/contact"
-          className="relative inline-flex items-center justify-center p-0.5 overflow-hidden text-xs font-semibold rounded-lg group bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 hover:text-white text-white focus:ring-4 focus:outline-none focus:ring-purple-800"
+          className="inline-flex items-center justify-center rounded-lg bg-[#176c55] px-4 py-2 text-xs font-semibold text-[#ffffff] transition-colors hover:bg-[#10503f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#176c55]"
         >
-          <span className="relative px-3 py-1.5 transition-all ease-in duration-75 bg-[#030712] rounded-md group-hover:bg-opacity-0">
-            Hire Me
-          </span>
+          Hire Me
         </NavLink>
       </nav>
 

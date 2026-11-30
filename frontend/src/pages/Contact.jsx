@@ -90,7 +90,7 @@ const ContactForm = ({
       <button
         type="submit"
         disabled={submitting}
-        className={`w-full rounded-xl bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 font-semibold text-white transition-all duration-300 hover:opacity-95 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50 flex items-center justify-center gap-2 ${
+        className={`w-full rounded-xl bg-[#b91d60] font-semibold text-[#ffffff] transition-all duration-300 hover:bg-[#96164d] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50 flex items-center justify-center gap-2 ${
           compact ? "h-11 text-sm" : "h-14"
         }`}
       >
@@ -152,7 +152,7 @@ const Contact = () => {
           <div className="hidden justify-center lg:flex">
             <div className="relative border-4 border-neutral-800 bg-neutral-950 p-3 rounded-[40px] shadow-2xl shadow-indigo-500/5 ring-1 ring-white/10 w-[320px]">
               {/* Dynamic Screen Inner */}
-              <div className="rounded-[32px] overflow-hidden bg-[#070a13] border border-neutral-800 p-5 h-[540px] flex flex-col justify-between">
+              <div className="rounded-[32px] overflow-hidden bg-[#fafbfa] border border-neutral-800 p-5 h-[540px] flex flex-col justify-between">
                 <div>
                   <div className="w-16 h-4 bg-neutral-900 rounded-full mx-auto mb-4" /> {/* Camera Notch */}
                   <h3 className="text-lg font-bold text-white tracking-tight">

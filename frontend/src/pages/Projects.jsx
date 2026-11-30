@@ -1,7 +1,7 @@
 import React, { useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import PageTransition from "../components/PageTransition";
-import data from "../data/project";
+import data from "../data/oldproject";
 
 // =========================================================================
 // CENTRAL PROJECTS CONFIGURATION MATRIX (JSON SCHEMA)
@@ -122,7 +122,7 @@ const Projects = () => {
                   initial={{ opacity: 0, scale: 0.96 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.96 }}
-                  transition={{ duration: 0.35, ease: "easeOut" }}
+                  transition={{ duration: 0.2, ease: "easeOut" }}
                   className="group rounded-xl border border-white/[0.05] bg-gradient-to-b from-white/[0.01] to-transparent backdrop-blur-xl p-5 hover:bg-white/[0.03] hover:border-white/10 transition-all duration-300 shadow-2xl flex flex-col justify-between overflow-hidden"
                 >
                   <div>
@@ -159,7 +159,7 @@ const Projects = () => {
                           /* ADVANCED VIDEO CONTROLLER HUD INTERFACE */
                           <motion.div 
                             key="vid"
-                            className="absolute inset-0 w-full h-full bg-black"
+                            className="absolute inset-0 w-full h-full bg-[#182321]"
                             initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
                           >
                             <video 

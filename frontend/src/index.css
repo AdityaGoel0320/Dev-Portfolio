@@ -4,6 +4,48 @@
  themes: false;
 }
 
+@theme {
+  --color-white: #262d29;
+  --color-black: #ffffff;
+  --color-neutral-950: #f8faf6;
+  --color-neutral-900: #e9f0e7;
+  --color-neutral-800: #cbd8c9;
+  --color-neutral-700: #9cac9d;
+  --color-neutral-600: #596b5f;
+  --color-neutral-500: #56665c;
+  --color-neutral-400: #4b5c51;
+  --color-neutral-300: #3e5045;
+  --color-neutral-200: #303f35;
+  --color-indigo-300: #28663f;
+  --color-indigo-400: #1d7145;
+  --color-indigo-500: #a5d97d;
+  --color-indigo-600: #bce6a0;
+  --color-purple-300: #9f275f;
+  --color-purple-400: #bd1764;
+  --color-purple-500: #f080a8;
+  --color-purple-600: #f6a7bd;
+  --color-pink-400: #b42467;
+  --color-pink-500: #f5ca58;
+  --color-emerald-400: #24744a;
+  --color-cyan-400: #157b6f;
+  --color-rose-400: #ae3453;
+  --color-amber-400: #885a0e;
+  --color-orange-400: #a75124;
+  --color-yellow-400: #80620b;
+  --color-blue-400: #326d75;
+  --color-sky-400: #267d83;
+  --color-teal-400: #187b5e;
+}
+
+@layer utilities {
+  .text-\[8px\],
+  .text-\[9px\],
+  .text-\[10px\] {
+    font-size: 0.75rem;
+    line-height: 1rem;
+  }
+}
+
 * {
   scroll-behavior: smooth;
 }

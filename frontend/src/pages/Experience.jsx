@@ -89,7 +89,7 @@ const Experience = () => {
                   initial={{ opacity: 0, y: 30 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: 20 }}
-                  transition={{ duration: 0.4 }}
+                  transition={{ duration: 0.2 }}
                   onMouseEnter={() => setHoveredCard(exp)}
                   onMouseLeave={() => setHoveredCard(null)}
                   className="relative pl-14 sm:pl-20"
@@ -117,7 +117,7 @@ const Experience = () => {
                       {/* Company Logo (Only for Full-Time Role) */}
                       {exp.type === "job" && (
                         <div className="flex items-center justify-center md:border-r border-white/[0.06] bg-gradient-to-br from-white/[0.02] to-transparent p-8 md:w-[140px]">
-                          <div className="w-20 h-20 rounded-2xl bg-white border border-white/10 p-3 shadow-lg flex items-center justify-center group-hover:scale-105 transition-all duration-300">
+                          <div className="w-20 h-20 rounded-2xl bg-[#ffffff] border border-white/10 p-3 shadow-lg flex items-center justify-center group-hover:scale-105 transition-all duration-300">
                             <img
                               src={exp.companyLogo}
                               alt={exp.company}
