@@ -5,21 +5,22 @@
 }
 
 @theme {
-  --color-white: #262d29;
+  --color-white: #29272b;
   --color-black: #ffffff;
-  --color-neutral-950: #f8faf6;
-  --color-neutral-900: #e9f0e7;
-  --color-neutral-800: #cbd8c9;
-  --color-neutral-700: #9cac9d;
-  --color-neutral-600: #596b5f;
-  --color-neutral-500: #56665c;
-  --color-neutral-400: #4b5c51;
-  --color-neutral-300: #3e5045;
-  --color-neutral-200: #303f35;
-  --color-indigo-300: #28663f;
-  --color-indigo-400: #1d7145;
-  --color-indigo-500: #a5d97d;
-  --color-indigo-600: #bce6a0;
+  --color-neutral-950: #faf9fa;
+  --color-neutral-900: #f0ecee;
+  --color-neutral-800: #d9cfd3;
+  --color-neutral-700: #a79ca1;
+  --color-neutral-600: #625a5e;
+  --color-neutral-500: #60575b;
+  --color-neutral-400: #524a4f;
+  --color-neutral-300: #453e42;
+  --color-neutral-200: #383136;
+  --color-indigo-300: #8d254f;
+  --color-indigo-400: #a32158;
+  --color-indigo-500: #e786a9;
+  --color-indigo-600: #f4b4c9;
+  --color-indigo-700: #782044;
   --color-purple-300: #9f275f;
   --color-purple-400: #bd1764;
   --color-purple-500: #f080a8;

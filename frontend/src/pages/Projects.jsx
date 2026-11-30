@@ -1,5 +1,7 @@
 import React, { useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { ArrowUpRight, Play, Sparkles } from "lucide-react";
+import { FaGithub } from "react-icons/fa";
 import PageTransition from "../components/PageTransition";
 import data from "../data/oldproject";
 
@@ -123,13 +125,13 @@ const Projects = () => {
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.96 }}
                   transition={{ duration: 0.2, ease: "easeOut" }}
-                  className="group rounded-xl border border-white/[0.05] bg-gradient-to-b from-white/[0.01] to-transparent backdrop-blur-xl p-5 hover:bg-white/[0.03] hover:border-white/10 transition-all duration-300 shadow-2xl flex flex-col justify-between overflow-hidden"
+                  className="group flex flex-col justify-between overflow-hidden rounded-lg border border-[#e5dce0] bg-[#ffffff] p-5 shadow-[0_8px_24px_rgba(54,34,43,0.06)] transition-[border-color,box-shadow] duration-300 hover:border-[#d58baa] hover:shadow-[0_14px_32px_rgba(128,36,76,0.12)]"
                 >
                   <div>
                     {/* Viewport Screen Chassis with full reference bindings */}
                     <div 
                       ref={(el) => (containerRefs.current[project.id] = el)}
-                      className="relative w-full aspect-video rounded-lg overflow-hidden border border-white/5 bg-neutral-950 shadow-inner mb-4 flex flex-col"
+                      className="relative mb-5 flex aspect-video w-full flex-col overflow-hidden rounded-lg border border-[#dfcbd4] bg-[#f7f3f5] transition-colors duration-300 group-hover:border-[#b91d60]"
                     >
                       <AnimatePresence mode="wait">
                         {!isPlayingThisVideo ? (
@@ -144,15 +146,16 @@ const Projects = () => {
                               alt={project.title} 
                               loading="lazy"
                               decoding="async"
-                              className="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-all duration-500 group-hover:scale-[1.01]" 
+                              className="h-full w-full object-contain transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.04]" 
                             />
-                            <div className="absolute inset-0 flex items-center justify-center bg-neutral-950/10">
-                              <button 
+                            <div className="absolute inset-0 flex items-center justify-center">
+                              {project.videoDemo && <button 
                                 onClick={() => handlePlayVideo(project.id)}
+                                aria-label={`Play ${project.title} video`}
                                 className="w-10 h-10 rounded-full bg-white text-black flex items-center justify-center shadow-2xl hover:scale-110 active:scale-95 transition-transform border border-white/10 focus:outline-none"
                               >
-                                <i className="fas fa-play text-[10px] ml-0.5" />
-                              </button>
+                                <Play className="h-4 w-4" fill="currentColor" />
+                              </button>}
                             </div>
                           </motion.div>
                         ) : (
@@ -196,7 +199,7 @@ const Projects = () => {
                     </div>
 
                     {/* Meta Identifiers Context */}
-                    <div className="space-y-2.5">
+                    <div className="space-y-3">
                       <div className="flex items-center justify-between">
                         <span className="text-[9px] font-mono uppercase tracking-wider px-2 py-0.5 rounded bg-white/5 border border-white/10 text-indigo-300">
                           {project.category}
@@ -204,19 +207,18 @@ const Projects = () => {
                         <span className="text-[8px] font-mono text-neutral-600">ID: // {project.id.slice(0, 6)}</span>
                       </div>
 
-                      <h3 className="text-base font-bold text-white tracking-tight group-hover:text-indigo-400 transition-colors line-clamp-1">
+                      <h3 className="break-words text-xl font-bold leading-snug text-white group-hover:text-indigo-400 transition-colors">
                         {project.title}
                       </h3>
 
-                      <p className="text-xs text-neutral-400 font-light leading-relaxed line-clamp-2">
+                      <p className="text-sm font-medium leading-relaxed text-neutral-300">
                         {project.summary}
                       </p>
 
-                      <ul className="space-y-1.5 pt-1 pl-0.5">
+                      <ul className="space-y-2 border-l-2 border-[#ead5de] pl-3">
                         {project.bullets.map((bullet, bIdx) => (
-                          <li key={bIdx} className="flex items-start gap-2 text-xs text-neutral-400 font-light">
-                            <i className="fas fa-code-commit mt-1 text-[8px] text-neutral-600 flex-shrink-0" />
-                            <span className="line-clamp-2 leading-tight">{bullet}</span>
+                          <li key={bIdx} className="text-xs text-neutral-500">
+                            <span className="leading-relaxed">{bullet}</span>
                           </li>
                         ))}
                       </ul>
@@ -224,21 +226,21 @@ const Projects = () => {
                   </div>
 
                   {/* Operational Footer Assembly */}
-                  <div className="mt-5 pt-4 border-t border-white/[0.04] space-y-3">
-                    <div className="flex flex-wrap gap-1">
+                  <div className="mt-6 space-y-4 border-t border-[#eee4e8] pt-5">
+                    <div className="flex flex-wrap gap-2">
                       {project.techStack.map((tech, tIdx) => (
                         <span 
                           key={tIdx} 
-                          className="px-1.5 py-0.5 rounded bg-neutral-950 border border-white/[0.03] text-neutral-400 font-mono text-[9px]"
+                          className="rounded-md border border-[#e7d2dc] bg-[#fcf4f7] px-2.5 py-1 text-xs font-medium text-[#81264f]"
                         >
                           {tech}
                         </span>
                       ))}
                     </div>
 
-                    <div className="flex items-center gap-2 text-[10px] font-mono text-emerald-400 bg-emerald-500/[0.02] border border-emerald-500/10 rounded-lg p-2">
-                      <i className="fas fa-chart-line text-xs" />
-                      <span className="truncate tracking-tight">{project.metric}</span>
+                    <div className="flex items-start gap-2 text-xs font-semibold text-[#9c2358]">
+                      <Sparkles className="mt-0.5 h-4 w-4 shrink-0" />
+                      <span className="leading-relaxed">{project.metric}</span>
                     </div>
 
                     <div className="flex items-center gap-2 pt-0.5">
@@ -247,18 +249,18 @@ const Projects = () => {
                           href={project.liveUrl} 
                           target="_blank" 
                           rel="noopener noreferrer"
-                          className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-lg bg-white text-black py-1.5 text-[11px] font-semibold hover:bg-neutral-200 transition-all"
+                          className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#b91d60] py-2 text-xs font-semibold text-[#ffffff] transition-colors hover:bg-[#96164d]"
                         >
-                          <i className="fas fa-external-link-alt text-[8px]" /> Live
+                          Live <ArrowUpRight className="h-3.5 w-3.5" />
                         </a>
                       )}
                       <a 
                         href={project.githubUrl} 
                         target="_blank" 
                         rel="noopener noreferrer"
-                        className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-lg border border-white/10 bg-white/5 hover:bg-white/10 py-1.5 text-[11px] font-semibold text-white transition-all"
+                        className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-lg border border-[#e5dce0] py-2 text-xs font-semibold text-white transition-colors hover:bg-[#faf2f5]"
                       >
-                        <i className="fab fa-github text-xs" /> Codebase
+                        <FaGithub className="h-3.5 w-3.5" /> Codebase
                       </a>
                     </div>
                   </div>

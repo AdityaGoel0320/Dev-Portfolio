@@ -44,7 +44,7 @@ const FloatingRadialMenu = () => {
       <AnimatePresence>
         {open && (
           <motion.div
-            className="fixed inset-0 z-[998] bg-[#183d30]/20 backdrop-blur-sm"
+            className="fixed inset-0 z-[998] bg-[#432431]/20 backdrop-blur-sm"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -109,18 +109,18 @@ const FloatingRadialMenu = () => {
                 delay: index * 0.015,
               }}
               whileHover={{ scale: 1.1 }}
-              className="absolute left-1/2 top-1/2 -ml-10 -mt-7 flex h-14 w-20 flex-col items-center justify-center gap-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#176c55]"
+              className="absolute left-1/2 top-1/2 -ml-10 -mt-7 flex h-14 w-20 flex-col items-center justify-center gap-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b91d60]"
             >
               <div
                 className={`flex h-9 w-9 items-center justify-center rounded-full border shadow-md transition-colors ${
                   active
-                    ? "bg-[#176c55] text-[#ffffff] border-[#176c55]"
-                    : "bg-[#ffffff] text-[#23473c] border-[#d6e5dc]"
+                    ? "bg-[#b91d60] text-[#ffffff] border-[#b91d60]"
+                    : "bg-[#ffffff] text-[#542a3c] border-[#e8d5dd]"
                 }`}
               >
                 <Icon className="h-4 w-4" />
               </div>
-              <span className="rounded bg-[#ffffff] px-1.5 py-0.5 text-xs font-semibold leading-none text-[#253e34] shadow-sm">
+              <span className="rounded bg-[#ffffff] px-1.5 py-0.5 text-xs font-semibold leading-none text-[#542a3c] shadow-sm">
                 {item.title}
               </span>
             </motion.button>

@@ -107,21 +107,16 @@ const Experience = () => {
 
                   {/* Card */}
                   <div className="group overflow-hidden rounded-2xl border border-white/[0.06] bg-white/[0.02] backdrop-blur-xl transition-all duration-500 hover:-translate-y-1 hover:border-white/10 hover:bg-white/[0.04] shadow-2xl shadow-black/20">
-                    <div
-                      className={`grid grid-cols-1 ${exp.type === "job"
-                          ? "md:grid-cols-[140px_1fr]"
-                          : "md:grid-cols-1"
-                        }`}
-                    >
+                    <div>
                       {/* Company Logo / Image */}
                       {/* Company Logo (Only for Full-Time Role) */}
                       {exp.type === "job" && (
-                        <div className="flex items-center justify-center md:border-r border-white/[0.06] bg-gradient-to-br from-white/[0.02] to-transparent p-8 md:w-[140px]">
-                          <div className="w-20 h-20 rounded-2xl bg-[#ffffff] border border-white/10 p-3 shadow-lg flex items-center justify-center group-hover:scale-105 transition-all duration-300">
+                        <div className="px-6 pt-6 sm:px-8 sm:pt-8">
+                          <div className="flex h-14 w-36 items-center justify-center rounded-lg border border-white/10 bg-[#ffffff] px-4 py-2">
                             <img
                               src={exp.companyLogo}
                               alt={exp.company}
-                              className="w-full h-full object-contain"
+                              className="max-h-full max-w-full object-contain"
                             />
                           </div>
                         </div>
@@ -177,7 +172,7 @@ const Experience = () => {
                                   className="flex items-start gap-3 text-sm text-neutral-300"
                                 >
                                   <div
-                                    className={`mt-2 h-2 w-2 rounded-full ${exp.bgAccent}`}
+                                    className="mt-2 h-2 w-2 shrink-0 rounded-full bg-indigo-400"
                                   />
                                   <span>{bullet}</span>
                                 </li>
