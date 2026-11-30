@@ -1,166 +1,198 @@
-import React from "react";
+import { ArrowRight, Bot, Braces, Cloud, ShieldCheck } from "lucide-react";
+import { NavLink } from "react-router-dom";
 import PageTransition from "../components/PageTransition";
 import Skills from "./Skills";
 
-const About = () => {
-  const education = [
-    {
-      institution: "Maharaja Agrasen Institute of Technology",
-      degree: "B.Tech Computer Science",
-      year: "2021 - 2025",
-      score: "CGPA 9.2",
-      image: "/images/mait.png",
-      degreeLink: "#",
-      marksheetLink: "#",
-      description:
-        "Focused on Software Engineering, Full Stack Development, Cloud Computing, and Data Structures.",
-    },
-    {
-      institution: "Maharaja Agrasen Adarsh Public School",
-      degree: "Senior Secondary Education",
-      year: "2016 - 2020",
-      score: "92%",
-      image: "/images/maaps.png",
-      degreeLink: "#",
-      marksheetLink: "#",
-      description:
-        "Built strong foundations in Mathematics, Science, and Computer Applications.",
-    },
-  ];
+const education = [
+  {
+    institution: "Maharaja Agrasen Institute of Technology",
+    degree: "B.Tech in Computer Science",
+    year: "2021 - 2025",
+    image: "/images/mait.png",
+    description:
+      "Built a strong foundation in software engineering, data structures, databases, cloud computing, and full-stack development.",
+  },
+  {
+    institution: "Maharaja Agrasen Adarsh Public School",
+    degree: "Senior Secondary Education",
+    year: "2016 - 2020",
+    image: "/images/maaps.png",
+    description:
+      "Developed core problem-solving skills through mathematics, science, and computer applications.",
+  },
+];
 
+const strengths = [
+  {
+    icon: Braces,
+    title: "Product Engineering",
+    text: "I turn business requirements into responsive, maintainable full-stack products using React, Node.js, TypeScript, and modern API design.",
+  },
+  {
+    icon: Bot,
+    title: "Applied AI",
+    text: "I build practical AI workflows, predictive models, automation, and data-driven features that solve real user and business problems.",
+  },
+  {
+    icon: Cloud,
+    title: "Cloud & Architecture",
+    text: "I design reliable services, event-driven workflows, and cloud deployments with AWS, Kafka, CI/CD, and production monitoring in mind.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Quality at Scale",
+    text: "I focus on security, testing, observability, performance, and clean architecture so products remain dependable as they grow.",
+  },
+];
+
+const About = () => {
   return (
     <PageTransition>
-      <section className="w-full max-w-6xl mx-auto px-4 py-6 relative">
-        
-        {/* Decorative Background Lighting Matrix */}
-        <div className="absolute top-0 left-1/4 w-[400px] h-[400px] bg-indigo-500/5 blur-[120px] rounded-full pointer-events-none" />
-        <div className="absolute top-[40%] right-0 w-[350px] h-[350px] bg-purple-500/5 blur-[120px] rounded-full pointer-events-none" />
+      <main className="relative mx-auto w-full max-w-6xl px-4 py-8 sm:py-12">
+        <div className="pointer-events-none absolute -top-16 right-0 h-80 w-80 rounded-full bg-indigo-500/10 blur-[100px]" />
 
-        {/* --- Main Hero Header Section --- */}
-        <div className="mb-20">
-          <div className="inline-flex items-center gap-2 px-3 py-1 text-md font-semibold border rounded-full bg-white/5 border-white/10 backdrop-blur-md text-indigo-300 mb-5">
-            <span className="w-1.5 h-1.5 rounded-full bg-indigo-400" />
-            About Me
-          </div>
-
-          <h1 className="text-4xl md:text-7xl font-extrabold tracking-tight text-white leading-none">
-            Building Digital <br />
-            <span className="bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
-              Products & Experiences
-            </span>
-          </h1>
-
-          <p className="mt-6 max-w-3xl text-base md:text-lg leading-relaxed text-neutral-400 font-light">
-            I'm a passionate software developer focused on building scalable web applications, SaaS platforms, and modern user experiences. I enjoy transforming complex problems into simple, elegant solutions while continuously learning new technologies and architectural best practices.
-          </p>
-        </div>
-
-        {/* --- Education Timeline Section --- */}
-        <section className="py-4">
-          <div className="mb-16">
-            <div className="inline-flex items-center gap-2 px-3 py-1 text-md font-semibold border rounded-full bg-white/5 border-white/10 backdrop-blur-md text-purple-300 mb-5">
-              <span className="w-1.5 h-1.5 rounded-full bg-purple-400" />
-              Education Journey
+        <section className="relative grid items-center gap-10 border-b border-neutral-800/70 pb-16 lg:grid-cols-[1.35fr_0.65fr]">
+          <div>
+            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-indigo-500/20 bg-indigo-500/[0.07] px-3 py-1.5 text-xs font-semibold text-indigo-300">
+              <span className="h-1.5 w-1.5 rounded-full bg-indigo-400" />
+              Software Engineer · Full Stack · AI
             </div>
 
-            <h2 className="text-3xl md:text-5xl font-bold text-white tracking-tight">
-              Learning & Growth
-            </h2>
+            <h1 className="max-w-4xl text-4xl font-bold leading-tight tracking-tight text-white sm:text-6xl">
+              I engineer intelligent products that are{" "}
+              <span className="bg-gradient-to-r from-indigo-400 to-purple-400 bg-clip-text text-transparent">
+                useful, scalable, and easy to trust.
+              </span>
+            </h1>
 
-            <p className="mt-3 max-w-xl text-sm md:text-base text-neutral-400 font-light">
+            <p className="mt-6 max-w-3xl text-base leading-8 text-neutral-400 sm:text-lg">
+              I&apos;m Aditya Goel, a software engineer focused on full-stack development,
+              AI-powered systems, cloud architecture, and high-quality user experiences. I
+              combine strong engineering fundamentals with product thinking to take ideas
+              from concept to reliable production software.
+            </p>
+
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <NavLink
+                to="/projects"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#4f46e5] px-5 py-3 text-sm font-semibold text-[#ffffff] transition-colors hover:bg-[#4338ca]"
+              >
+                Explore my work
+                <ArrowRight className="h-4 w-4" />
+              </NavLink>
+              <NavLink
+                to="/experience"
+                className="inline-flex items-center justify-center rounded-xl border border-neutral-700 bg-white/5 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10"
+              >
+                View experience
+              </NavLink>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 gap-3">
+            {[
+              ["2+", "Years building software"],
+              ["10+", "Production technologies"],
+              ["4", "Core engineering domains"],
+              ["100%", "Product-focused mindset"],
+            ].map(([value, label]) => (
+              <div
+                key={label}
+                className="rounded-2xl border border-white/10 bg-white/[0.035] p-5 backdrop-blur-sm"
+              >
+                <p className="text-3xl font-bold text-white">{value}</p>
+                <p className="mt-2 text-xs leading-5 text-neutral-500">{label}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="py-16">
+          <div className="mb-8">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-indigo-400">
+              How I work
+            </p>
+            <h2 className="mt-3 text-3xl font-bold text-white sm:text-4xl">
+              Engineering beyond the interface
+            </h2>
+            <p className="mt-4 max-w-2xl text-sm leading-7 text-neutral-400">
+              I connect user experience, application logic, infrastructure, and quality
+              practices into one coherent delivery approach.
+            </p>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-2">
+            {strengths.map(({ icon: Icon, title, text }) => (
+              <article
+                key={title}
+                className="rounded-2xl border border-white/10 bg-white/[0.025] p-6 transition-colors hover:border-indigo-500/25 hover:bg-indigo-500/[0.035]"
+              >
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-500/10 text-indigo-400">
+                  <Icon className="h-5 w-5" />
+                </div>
+                <h3 className="mt-5 text-lg font-semibold text-white">{title}</h3>
+                <p className="mt-2 text-sm leading-6 text-neutral-400">{text}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <Skills embedded />
+
+        <section className="border-t border-neutral-800/70 py-16">
+          <div className="mb-8">
+            <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-sm font-semibold text-purple-300 backdrop-blur-md">
+              <span className="h-1.5 w-1.5 rounded-full bg-purple-400" />
+              Education Journey
+            </div>
+            <h2 className="mt-5 text-3xl font-bold text-white sm:text-5xl">Learning & Growth</h2>
+            <p className="mt-3 max-w-xl text-sm text-neutral-400 md:text-base">
               My academic journey that shaped my technical skills and problem-solving mindset.
             </p>
           </div>
 
-          {/* Timeline Node Infrastructure */}
           <div className="relative">
-            {/* Timeline Center Hairline Rail */}
-            <div className="absolute left-6 top-0 h-full w-[1px] bg-gradient-to-b from-indigo-500/50 via-purple-500/30 to-transparent pointer-events-none" />
-
-            <div className="space-y-12">
-              {education.map((edu, index) => (
-                <div key={index} className="relative pl-14 sm:pl-20">
-                  
-                  {/* Timeline Index Orb indicator */}
-                  <div className="absolute left-0 top-6 flex h-12 w-12 items-center justify-center rounded-xl border border-white/10 bg-neutral-900/80 text-sm font-mono font-bold text-indigo-400 shadow-[0_0_15px_rgba(99,102,241,0.1)] backdrop-blur-md">
+            <div className="absolute left-6 top-0 h-full w-px bg-gradient-to-b from-indigo-500/50 via-purple-500/30 to-transparent" />
+            <div className="space-y-10">
+              {education.map((item, index) => (
+                <div key={item.institution} className="relative pl-14 sm:pl-20">
+                  <div className="absolute left-0 top-6 flex h-12 w-12 items-center justify-center rounded-xl border border-white/10 bg-neutral-900/80 text-sm font-mono font-bold text-indigo-400 shadow-lg backdrop-blur-md">
                     0{index + 1}
                   </div>
 
-                  {/* Glassmorphic Project Card Module */}
-                  <div className="group overflow-hidden rounded-2xl border border-white/[0.06] bg-white/[0.02] backdrop-blur-xl transition-all duration-500 hover:-translate-y-1 hover:border-white/10 hover:bg-white/[0.04] shadow-2xl shadow-black/20">
-                    
-                    <div className="grid grid-cols-1 md:grid-cols-[280px_1fr]">
-                      
-                      {/* Image Thumbnail Aspect Frame */}
-                      <div className="relative h-48 md:h-full min-h-[180px] overflow-hidden border-b md:border-b-0 md:border-r border-white/[0.06]">
+                  <article className="group overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02] backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-indigo-500/20">
+                    <div className="grid md:grid-cols-[280px_1fr]">
+                      <div className="relative min-h-[180px] overflow-hidden border-b border-white/10 md:border-b-0 md:border-r">
                         <img
-                          src={edu.image}
-                          alt={edu.institution}
-                          className="h-full w-full object-cover opacity-100 filter contrast-125 transition-all duration-700 group-hover:scale-105 group-hover:grayscale-0"
+                          src={item.image}
+                          alt={item.institution}
+                          className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-transparent to-[#f1f3f2]/40" />
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#f1f3f2]/20 to-transparent" />
                       </div>
 
-                      {/* Content Block */}
-                      <div className="p-6 sm:p-8 flex flex-col justify-between">
-                        <div>
-                          <div className="flex flex-wrap items-center gap-2 mb-4">
-                            <span className="rounded-lg bg-indigo-500/10 border border-indigo-500/20 px-2.5 py-1 text-xs font-semibold tracking-wide text-indigo-300">
-                              {edu.year}
-                            </span>
-                            {/* <span className="rounded-lg bg-white/5 border border-white/10 px-2.5 py-1 text-xs font-semibold tracking-wide text-neutral-300">
-                              {edu.score}
-                            </span> */}
-                          </div>
-
-                          <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight group-hover:text-indigo-300 transition-colors">
-                            {edu.institution}
-                          </h3>
-
-                          <p className="mt-1 text-sm font-medium text-purple-400 uppercase tracking-wider">
-                            {edu.degree}
-                          </p>
-
-                          <p className="mt-4 text-sm sm:text-base leading-relaxed text-neutral-400 font-light">
-                            {edu.description}
-                          </p>
-                        </div>
-
-                        {/* Interactive Credentials Interface Row */}
-                        {/* <div className="mt-6 pt-6 border-t border-white/[0.04] flex flex-wrap gap-3">
-                          <a
-                            href={edu.degreeLink}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="inline-flex items-center gap-2 rounded-lg bg-white/5 border border-white/10 hover:bg-white/10 px-4 py-2.5 text-xs font-semibold text-white transition-all duration-200"
-                          >
-                            <i className="fas fa-certificate text-indigo-400" /> View Degree
-                          </a>
-
-                          <a
-                            href={edu.marksheetLink}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="inline-flex items-center gap-2 rounded-lg border border-white/5 hover:border-white/10 bg-transparent hover:bg-white/[0.02] px-4 py-2.5 text-xs font-semibold text-neutral-400 hover:text-white transition-all duration-200"
-                          >
-                            <i className="fas fa-file-invoice text-neutral-500 group-hover:text-neutral-300" /> View Marksheet
-                          </a>
-                        </div> */}
+                      <div className="p-6 sm:p-8">
+                        <span className="inline-flex rounded-lg border border-indigo-500/20 bg-indigo-500/10 px-2.5 py-1 text-xs font-semibold text-indigo-300">
+                          {item.year}
+                        </span>
+                        <h3 className="mt-4 text-xl font-bold tracking-tight text-white sm:text-2xl">
+                          {item.institution}
+                        </h3>
+                        <p className="mt-1 text-sm font-medium uppercase tracking-wider text-purple-400">
+                          {item.degree}
+                        </p>
+                        <p className="mt-4 text-sm leading-6 text-neutral-400 sm:text-base">
+                          {item.description}
+                        </p>
                       </div>
-
                     </div>
-                  </div>
-
+                  </article>
                 </div>
               ))}
             </div>
           </div>
         </section>
-
-
-<Skills/>
-        
-      </section>
+      </main>
     </PageTransition>
   );
 };
